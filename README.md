@@ -1,39 +1,60 @@
 # React Product Explorer
 
-A responsive product-discovery application built with React and TypeScript. It demonstrates server-state management, debounced search, server-side pagination, sorting, request cancellation, performance optimization, and component testing.
+A responsive product discovery application built with React and TypeScript, focusing on performance, API state management, accessibility, and testing.
+
+[Live Demo](https://react-product-explorer-teal.vercel.app/) · [Source Code](https://github.com/suryapadala2021/react-product-explorer)
 
 ## Features
 
-- Fetch products from the DummyJSON API
-- Debounced product search
-- Server-side pagination using `limit` and `skip`
-- Server-side sorting by name, price and rating
-- Loading, updating, empty and error states
-- Automatic cancellation of stale requests
-- React Query caching
-- Responsive product grid
-- Lazy-loaded images with fixed dimensions
-- Accessible search, sorting and pagination controls
+- Product search with debouncing
+- Category filtering and sorting
+- Server-side pagination
+- API caching with TanStack Query
+- Loading and error states
+- Lazy-loaded accessible images
+- Memoized product components
+- Responsive user interface
 - Component and hook tests
 
-## Tech Stack
+## Performance Decisions
+
+- Debouncing prevents an API request on every keystroke.
+- TanStack Query caches server data and avoids unnecessary requests.
+- `React.memo` reduces unnecessary product-card renders.
+- Lazy image loading reduces initial network usage.
+- Pagination limits the number of rendered products.
+
+## Technology
 
 - React
 - TypeScript
 - Vite
-- TanStack React Query
-- React Query Devtools
+- TanStack Query
 - Vitest
 - React Testing Library
 - CSS
 
-## Architecture
+## Run Locally
 
-```text
-UI Components
-     ↓
-React Query Hooks
-     ↓
-Typed API Layer
-     ↓
-DummyJSON API
+```bash
+git clone https://github.com/suryapadala2021/react-product-explorer.git
+cd react-product-explorer
+npm install
+npm run dev
+```
+
+## Quality Checks
+
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+## Future Improvements
+
+- Product details page
+- Shopping cart
+- URL-based filter persistence
+- End-to-end tests
+- Lighthouse performance monitoring
