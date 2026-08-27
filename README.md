@@ -2,12 +2,12 @@
 
 A responsive product discovery application built with React and TypeScript, focusing on performance, API state management, accessibility, and testing.
 
-[Live Demo](https://react-product-explorer-teal.vercel.app/) · [Source Code](https://github.com/suryapadala2021/react-product-explorer)
+[Live Demo](https://suryapadala2021.github.io/react-product-explorer/) · [Source Code](https://github.com/suryapadala2021/react-product-explorer)
 
 ## Features
 
 - Product search with debouncing
-- Category filtering and sorting
+- Product sorting by name, price, and rating
 - Server-side pagination
 - API caching with TanStack Query
 - Loading and error states
@@ -15,6 +15,9 @@ A responsive product discovery application built with React and TypeScript, focu
 - Memoized product components
 - Responsive user interface
 - Component and hook tests
+- Runtime API validation with Zod
+- Storybook component documentation with accessibility checks
+- Playwright end-to-end coverage for critical product journeys
 
 ## Performance Decisions
 
@@ -32,6 +35,9 @@ A responsive product discovery application built with React and TypeScript, focu
 - TanStack Query
 - Vitest
 - React Testing Library
+- Storybook
+- Playwright
+- Zod
 - CSS
 
 ## Run Locally
@@ -47,6 +53,8 @@ npm run dev
 
 ```bash
 npm test
+npm run test:e2e
+npm run build-storybook
 npm run lint
 npm run build
 ```
@@ -56,5 +64,4 @@ npm run build
 - Product details page
 - Shopping cart
 - URL-based filter persistence
-- End-to-end tests
 - Lighthouse performance monitoring

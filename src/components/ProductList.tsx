@@ -165,25 +165,25 @@ export function ProductList() {
       </div>
 
       {isPending && (
-        <p className="status">
+        <p className="status" role="status">
           Loading products...
         </p>
       )}
 
       {isError && (
-        <p className="status error">
+        <p className="status error" role="alert">
           {error.message}
         </p>
       )}
 
       {isFetching && !isPending && (
-        <p className="fetch-status">
+        <p className="fetch-status" role="status">
           Updating results...
         </p>
       )}
 
       {data?.products.length === 0 && (
-        <p className="status">
+        <p className="status" role="status">
           No products found for “{debouncedSearch}”.
         </p>
       )}
