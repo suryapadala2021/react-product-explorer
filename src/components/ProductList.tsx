@@ -8,6 +8,8 @@ import { fetchProducts } from "../api/products";
 import { useDebounce } from "../hooks/useDebounce";
 import { ProductCard } from "./ProductCard";
 
+import { ProductTable } from "./ProductTable";
+
 const PAGE_SIZE = 8;
 type SortOption =
   | "title-asc"
@@ -45,6 +47,8 @@ const SORT_CONFIG: Record<SortOption, SortConfig> = {
 };
 
 export function ProductList() {
+  const [tableView, setTableView] = useState(false);
+  const limit = tableView ? 0 : PAGE_SIZE;
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [sortOption, setSortOption] =
@@ -66,7 +70,7 @@ export function ProductList() {
       "products",
       debouncedSearch,
       page,
-      PAGE_SIZE,
+      limit,
       sortBy,
       order,
     ],
@@ -75,13 +79,13 @@ export function ProductList() {
       fetchProducts({
         search: debouncedSearch,
         page,
-        limit: PAGE_SIZE,
+        limit,
         sortBy,
         order,
         signal,
       }),
 
-    placeholderData: keepPreviousData,
+    placeholderData: tableView ? undefined : keepPreviousData,
   });
 
   const totalPages = data
@@ -127,6 +131,7 @@ export function ProductList() {
           </p>
         </div>
         <div className="toolbar-controls">
+          <button type="button" aria-pressed={tableView} onClick={() => { setTableView(!tableView); setPage(1); }}>Table view</button>
           <select
             className="sort-select"
             value={sortOption}
@@ -189,7 +194,7 @@ export function ProductList() {
       )}
 
       {data && data.products.length > 0 && (
-        <>
+        tableView ? <ProductTable key={JSON.stringify([debouncedSearch, sortOption, data.products.length])} products={data.products} /> : <>
           <div className="product-grid">
             {data.products.map((product) => (
               <ProductCard

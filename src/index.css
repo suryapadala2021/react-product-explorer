@@ -175,3 +175,8 @@ h1 {
     flex-direction: column;
   }
 }
+.table-viewport { overflow: auto; }
+.products-table { width: 100%; min-width: 480px; table-layout: fixed; border-spacing: 0; }
+.products-table th, .products-table td { text-align: left; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.products-table th { position: sticky; top: 0; background: white; color: #202938; height: 32px; }
+.products-table th:first-child { width: 40%; }
