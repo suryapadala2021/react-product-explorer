@@ -59,7 +59,7 @@ test("announces an empty search result", async ({ page }) => {
   await expect(page.getByRole("status")).toContainText("No products found");
 });
 
-test("windows 10,000 products and resets the table when searching", async ({ page }) => {
+test("navigates a virtualized catalog of 10,000 products by keyboard", async ({ page }) => {
   const catalog = Array.from({ length: 10000 }, (_, i) => ({
     ...products[0], id: i + 1, title: `Item ${i + 1}`,
   }));
@@ -70,16 +70,39 @@ test("windows 10,000 products and resets the table when searching", async ({ pag
     await route.fulfill({ json: { products: limit ? matches.slice(0, limit) : matches, total: matches.length, skip: 0, limit } });
   });
   await page.goto("./");
-  await page.getByRole("button", { name: "Table view" }).click();
+  const tableToggle = page.getByRole("button", { name: "Table view" });
+  await page.keyboard.press("Tab");
+  await expect(tableToggle).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(tableToggle).toHaveAttribute("aria-pressed", "true");
   const viewport = page.getByRole("region", { name: "Scrollable products" });
   const rows = viewport.locator("tbody tr[aria-rowindex]");
   await expect(rows.first()).toContainText("Item 1");
+  await expect(viewport).toHaveAccessibleDescription(/arrow keys/i);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("combobox")).toBeFocused();
+  await page.keyboard.press("Tab");
+  const search = page.getByRole("searchbox");
+  await expect(search).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(viewport).toBeFocused();
+  await expect(viewport).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("PageDown");
+  await expect.poll(() => viewport.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
   await viewport.evaluate(el => { el.scrollTop = 200000; });
   await expect(viewport.getByText("Item 5001", { exact: true })).toBeVisible();
   expect(await rows.count()).toBeLessThanOrEqual(15);
-  await viewport.evaluate(el => { el.scrollTop = el.scrollHeight; });
+  await page.keyboard.press("End");
   await expect(rows.last()).toContainText("Item 10000");
-  await page.getByRole("searchbox").fill("Item 5000");
+  await page.keyboard.press("Home");
+  await expect(rows.first()).toContainText("Item 1");
+  await expect.poll(() => viewport.evaluate(el => el.scrollTop)).toBe(0);
+  await page.keyboard.press("End");
+  await expect(rows.last()).toContainText("Item 10000");
+  await page.keyboard.press("Shift+Tab");
+  await expect(search).toBeFocused();
+  await search.fill("Item 5000");
+  await expect(page.getByRole("status")).toHaveText("1 product found");
   await expect(rows).toHaveCount(1);
   await expect(rows.first()).toContainText("Item 5000");
   await page.getByRole("button", { name: "Table view" }).click();

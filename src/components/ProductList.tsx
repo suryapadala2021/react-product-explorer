@@ -124,10 +124,12 @@ export function ProductList() {
         <div>
           <h2>Products</h2>
 
-          <p>
-            {data
-              ? `${data.total} products found`
-              : "Search products by name"}
+          <p role="status">
+            {isPending && "Loading products..."}
+            {isFetching && !isPending && "Updating results..."}
+            {!isFetching && data && (data.total === 0
+              ? `No products found for “${debouncedSearch}”.`
+              : `${data.total} ${data.total === 1 ? "product" : "products"} found`)}
           </p>
         </div>
         <div className="toolbar-controls">
@@ -169,27 +171,9 @@ export function ProductList() {
         </div>
       </div>
 
-      {isPending && (
-        <p className="status" role="status">
-          Loading products...
-        </p>
-      )}
-
       {isError && (
         <p className="status error" role="alert">
           {error.message}
-        </p>
-      )}
-
-      {isFetching && !isPending && (
-        <p className="fetch-status" role="status">
-          Updating results...
-        </p>
-      )}
-
-      {data?.products.length === 0 && (
-        <p className="status" role="status">
-          No products found for “{debouncedSearch}”.
         </p>
       )}
 
